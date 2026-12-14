@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise"],
+  "ignorePatterns": ["**/dist/**", "**/.cloudflare/**", "**/routeTree.gen.ts"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "import/no-cycle": "error",
+    // Side-effect imports: stylesheets only.
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }],
+    // `_tag` is Effect's discriminant.
+    "no-underscore-dangle": ["warn", { "allow": ["_tag"] }],
+    // Effect.gen bodies rebind the outer name by design: `const { tools } = yield* ...`.
+    "no-shadow": "off",
+    // Per-client `attempt` helpers close over the error type, not values.
+    "unicorn/consistent-function-scoping": "off",
+    // tsconfig.base.json's lib is ES2022: no Array#toSorted.
+    "unicorn/no-array-sort": "off",
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ]
+  },
+  "env": {
+    "builtin": true
+  }
+}

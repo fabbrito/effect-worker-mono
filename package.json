@@ -1,0 +1,49 @@
+{
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "packages/*",
+      "apps/*"
+    ],
+    "catalog": {
+      "@effect/ai-openai": "4.2.1",
+      "@effect/atom-react": "4.2.1",
+      "@effect/platform-bun": "4.2.1",
+      "@effect/sql-pg": "4.2.1",
+      "@types/react": "~19.3.3",
+      "@ui-sdk/core": "0.1.0-beta.25",
+      "@ui-sdk/react": "0.1.0-beta.25",
+      "cf": "1.1.0",
+      "effect": "4.2.1",
+      "wrangler": "4.173.1"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "bun run dev:db && bun run --filter '*' dev",
+    "dev:db": "bun --cwd=packages/db run dev:up && bun --cwd=packages/db run dev:migrate",
+    "dev:reset": "bun --cwd=packages/db run dev:reset",
+    "dev:api": "bun run dev:db && bun --cwd=apps/api run dev",
+    "dev:react-app": "bun run dev:db && bun --cwd=apps/react-app run dev",
+    "dev:mcp": "bun --cwd=apps/mcp run dev",
+    "build": "bun run --filter '*' build",
+    "check": "oxfmt --check && oxlint --deny-warnings && bun run typecheck",
+    "fix": "oxfmt",
+    "lint": "oxlint",
+    "typecheck": "bun run --filter '*' typecheck",
+    "update": "bun update --latest -r -i && bun install",
+    "clean": "bun run --filter '@repo/*' clean",
+    "test": "bun test",
+    "test:db": "bun test packages/db/test",
+    "coverage": "bun test --coverage"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "@types/node": "^26.6.12",
+    "effect": "catalog:",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "bun@1.4.5"
+}

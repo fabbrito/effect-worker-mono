@@ -1,0 +1,28 @@
+{
+  "name": "@repo/cloudflare",
+  "version": "0.0.0",
+  "description": "Effect Worker runtime and typed Cloudflare bindings",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "bun --bun tsc -p tsconfig.build.json",
+    "typecheck": "bun --bun tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "effect": "catalog:"
+  }
+}

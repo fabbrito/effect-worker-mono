@@ -1,0 +1,52 @@
+{
+  "name": "@repo/db",
+  "version": "0.0.0",
+  "description": "Database schema and queries for Effect Worker",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./queries": {
+      "types": "./dist/queries/index.d.ts",
+      "import": "./dist/queries/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema/index.d.ts",
+      "import": "./dist/schema/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "bun --bun tsc -p tsconfig.build.json",
+    "typecheck": "bun --bun tsc --noEmit",
+    "test": "bun test",
+    "clean": "rm -rf dist",
+    "db:push": "bun --bun drizzle-kit push",
+    "db:studio": "bun --bun drizzle-kit studio",
+    "db:generate": "bun --bun drizzle-kit generate",
+    "db:check": "bun --bun drizzle-kit check",
+    "db:migrate": "bun --bun drizzle-kit migrate",
+    "dev:up": "docker compose up -d --wait",
+    "dev:migrate": "DATABASE_URL=postgres://postgres:postgres@localhost:5432/effect_worker bun run db:migrate",
+    "dev:reset": "docker compose down -v"
+  },
+  "dependencies": {
+    "@effect/sql-pg": "catalog:",
+    "@repo/domain": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@testcontainers/postgresql": "^12.2.2",
+    "drizzle-kit": "0.31.11",
+    "pg": "8.23.1"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "effectful-tech.effect-vscode",
+    "oxc.oxc-vscode",
+    "typescriptteam.native-preview"
+  ]
+}

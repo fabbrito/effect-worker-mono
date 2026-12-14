@@ -1,0 +1,22 @@
+# The commit gate: repokit's templates, copied into .config/lefthook/ and owned
+# here. Message policy is .config/commitlint.config.mjs. Tests are no lane:
+# packages/db's need Docker - `make test`, and CI.
+#
+# This repo's own jobs go below - never a name a template uses: the extended
+# job wins.
+extends:
+  - .config/lefthook/base.yml
+  - .config/lefthook/ts.yml
+
+pre-commit:
+  jobs:
+    # Workflows: actionlint reads them, shellcheck their `run:`s with it; pinact
+    # refuses an action not pinned by sha. Offline: the pin's shape, not its age.
+    - name: actionlint
+      glob: &workflow [".github/workflows/*.{yml,yaml}", ".github/actions/**/*.{yml,yaml}"]
+      file_types: &file [not symlink]
+      run: actionlint {staged_files}
+    - name: pinact
+      glob: *workflow
+      file_types: *file
+      run: pinact run --fix=false --no-api {staged_files}

@@ -1,0 +1,29 @@
+{
+  "name": "api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "deploy": "cf deploy",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "cf-typegen": "cf workers types",
+    "typecheck": "bun run cf-typegen && bun --bun tsc --noEmit",
+    "build": "bun run typecheck && cf build"
+  },
+  "dependencies": {
+    "@repo/cloudflare": "workspace:^",
+    "@repo/contracts": "workspace:^",
+    "@repo/db": "workspace:^",
+    "@repo/domain": "workspace:^",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@types/node": "^26.6.12",
+    "cf": "catalog:",
+    "typescript": "^7.0.2",
+    "wrangler": "catalog:"
+  }
+}

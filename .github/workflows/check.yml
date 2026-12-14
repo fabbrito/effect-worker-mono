@@ -1,0 +1,37 @@
+# The gate over the whole tree, then the tests and the build. No secrets.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Turn off anonymous Cloudflare CLI telemetry in CI.
+  CF_SEND_TELEMETRY: "false"
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Installs the pins in .config/mise/conf.d/ - bun, and the node cf runs on -
+      # so CI runs what the hooks run.
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - run: bun install --frozen-lockfile
+      - run: make check
+      - run: bun run --filter @repo/db db:check
+      # packages/db's tests start PostgreSQL in Docker: the runner has it.
+      - run: make test
+      - run: bun run build

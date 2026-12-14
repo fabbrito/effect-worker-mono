@@ -1,0 +1,35 @@
+# templates/ts: copy to .config/lefthook/ts.yml, list it under `extends:`.
+#
+# oxfmt formats the staged paths; a change to .oxfmtrc.json redefines
+# "formatted" for the tree, so that job checks everything - stage_fixed
+# re-stages staged paths only.
+#
+# oxlint and tsc read the graph - a formatted file can still break a type
+# against an unformatted one - so they run on the tree. No lint fix on commit:
+# oxlint --fix rewrites code. Tests are no lane here; add one if it is fast
+# enough. The whole tree is make.mk's.
+pre-commit:
+  jobs:
+    - name: oxfmt
+      glob: &fmt ["**/*.{ts,tsx,mts,cts,js,mjs,cjs,json,md,yml,yaml}"]
+      file_types: &file [not symlink]
+      run: bun oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    - name: oxfmt-config
+      glob: &fmtconfig [".oxfmtrc.json"]
+      run: bun oxfmt --check
+    - name: oxlint
+      glob:
+        &ts [
+          "**/*.{ts,tsx,mts,cts,js,mjs,cjs}",
+          ".oxlintrc.json",
+          "**/tsconfig*.json",
+          "**/package.json",
+          "bun.lock",
+        ]
+      file_types: *file
+      run: bun oxlint --deny-warnings
+    - name: typecheck
+      glob: *ts
+      file_types: *file
+      run: bun --filter '*' typecheck

@@ -1,0 +1,44 @@
+{
+  "name": "react-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev --port 3001",
+    "build": "cf build",
+    "preview": "vite preview",
+    "test": "bun test",
+    "typecheck": "bun run cf-typegen && tsr generate && bun --bun tsc --noEmit",
+    "deploy": "cf deploy",
+    "cf-typegen": "cf workers types"
+  },
+  "dependencies": {
+    "@effect/atom-react": "catalog:",
+    "@repo/cloudflare": "workspace:*",
+    "@repo/contracts": "workspace:*",
+    "@repo/db": "workspace:*",
+    "@repo/domain": "workspace:*",
+    "@repo/ui": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-router-devtools": "^1.167.5",
+    "@ui-sdk/core": "catalog:",
+    "effect": "catalog:",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "scheduler": "^0.28.0",
+    "tailwindcss": "^4.3.5",
+    "vite-tsconfig-paths": "^6.1.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@tanstack/router-cli": "^1.168.2",
+    "@tanstack/router-plugin": "^1.170.1",
+    "@types/react": "catalog:",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "cf": "catalog:",
+    "typescript": "^7.0.2",
+    "vite": "8.4.2"
+  }
+}

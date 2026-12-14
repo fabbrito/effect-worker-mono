@@ -1,0 +1,34 @@
+coverage/
+*.tsbuildinfo
+node_modules/
+.DS_Store
+tmp/
+dist/
+build/
+
+# Cloudflare CLI (cf) Build Output, generated types and local state
+.cloudflare/
+.wrangler/
+
+# Prevent accidental build artifacts in src directories
+packages/*/src/**/*.js
+packages/*/src/**/*.d.ts
+packages/*/src/**/*.js.map
+packages/*/src/**/*.d.ts.map
+scratchpad/*
+!scratchpad/tsconfig.json
+.direnv/
+.idea/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+tm/
+
+# plan-internal scratch
+.tmp/
+
+# Syncthing partial transfers
+.syncthing.*.tmp

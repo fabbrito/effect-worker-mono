@@ -1,0 +1,4 @@
+# A day of cooling - .config/mise/conf.d/base.toml's minimum_release_age in
+# bun's own key - and bun takes the newest release that clears it.
+[install]
+minimumReleaseAge = "1d"

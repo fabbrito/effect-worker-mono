@@ -1,0 +1,26 @@
+@layer ui-sdk;
+@import "tailwindcss";
+@import "@ui-sdk/core/web.css" layer(components);
+@import "@repo/ui/theme.css";
+
+@theme inline {
+  --color-background: var(--repo-ui-background);
+  --color-surface: var(--repo-ui-surface);
+  --color-foreground: var(--repo-ui-foreground);
+  --color-muted-foreground: var(--repo-ui-muted-foreground);
+  --color-border: var(--repo-ui-border);
+  --color-primary: var(--repo-ui-primary);
+  --color-destructive: var(--repo-ui-danger);
+  --radius-lg: var(--repo-ui-surface-radius);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--repo-ui-focus);
+    outline-offset: 3px;
+  }
+}

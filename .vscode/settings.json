@@ -1,0 +1,14 @@
+{
+  // TypeScript 7 is native: no tsserver in node_modules/typescript, so the editor runs the native
+  // preview's language server.
+  "typescript.experimental.useTsgo": true,
+  "typescript.preferences.importModuleSpecifier": "relative",
+  // oxfmt formats, oxlint lints: the same configs `make check` reads.
+  "oxc.enable": true,
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "explicit"
+  },
+  "files.insertFinalNewline": true
+}

@@ -1,0 +1,25 @@
+{
+  "name": "mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev --ip 127.0.0.1 --port 8788 --inspector-port 9230 --var LOCAL_USER_TOOLS:true",
+    "deploy": "cf deploy",
+    "cf-typegen": "cf workers types",
+    "build": "bun run typecheck && cf build",
+    "typecheck": "bun run cf-typegen && bun --bun tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@repo/cloudflare": "workspace:^",
+    "@repo/contracts": "workspace:^",
+    "@repo/domain": "workspace:^",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "cf": "catalog:",
+    "wrangler": "catalog:"
+  }
+}
