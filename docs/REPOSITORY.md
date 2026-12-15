@@ -4,8 +4,8 @@ The maintainer's, by hand: no workflow holds them, and the workflows assume them
 public, so a fork's pull request runs `check` too — after the maintainer approves it, with a
 read-only token and no secrets.
 
-- **Actions**: GitHub's own actions and `jdx/mise-action` only, each pinned by full sha
-  (`make bump-actions` moves the pins). The workflow token reads, never approves.
+- **Actions**: GitHub's own actions, `jdx/mise-action` and `oven-sh/setup-bun` only, each pinned by
+  full sha (`make bump-actions` moves the pins). The workflow token reads, never approves.
 - **Ruleset** (`.github/rulesets/main.json`): `main` takes no push but a merged PR with `check`
   green on what it merges, no force-push, no deletion, no bypass. A PR runs its own copy of `check`,
   so one that edits `.github/` passes a check it wrote: there, review is the gate
@@ -23,7 +23,7 @@ gh api -X PUT $r/actions/permissions -F enabled=true -f allowed_actions=selected
   -F sha_pinning_required=true
 gh api -X PUT $r/actions/permissions/selected-actions --input - <<<'{
   "github_owned_allowed": true, "verified_allowed": false,
-  "patterns_allowed": ["jdx/mise-action@*"]}'
+  "patterns_allowed": ["jdx/mise-action@*", "oven-sh/setup-bun@*"]}'
 gh api -X PUT $r/actions/permissions/workflow -f default_workflow_permissions=read \
   -F can_approve_pull_request_reviews=false
 gh api -X PUT $r/actions/permissions/fork-pr-contributor-approval \
