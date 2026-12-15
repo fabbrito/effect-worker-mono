@@ -1,4 +1,7 @@
-# The gate over the whole tree, then the tests and the build. No secrets.
+# From repokit's templates/actions. The gate again, where no clone can skip it
+# (LEFTHOOK=0): the whole tree, the tests, the build, and every commit message a
+# PR brings. The ruleset requires this job by name, `check`. No secrets; the
+# token reads the tree and nothing else.
 name: check
 
 on:
@@ -7,11 +10,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
+# None by default: the job names what it needs.
+permissions: {}
 
 concurrency:
-  group: check-${{ github.workflow }}-${{ github.ref }}
+  group: check-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -20,26 +23,41 @@ env:
 
 jobs:
   check:
-    runs-on: ubuntu-24.04
+    name: check
+    # Arm: free on a public repo, and faster than x64 there. Every pin needs an
+    # arm64 build - mise refuses a tool without one.
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The runtimes are the machine's, not mise pins: bun at package.json's
-      # packageManager, node at the major the global mise config holds. node
-      # first: mise's npm tools (commitlint) install with it.
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+          # The PR's commits, for commitlint.
+          fetch-depth: 0
+      # Runtimes are the machine's locally, set up here. node first: mise's npm
+      # tools (commitlint) install with it. bun at package.json's packageManager.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
-      # The tool pins in .config/mise/conf.d/, so CI runs what the hooks run.
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      # The tool pins in .config/mise/conf.d/: CI runs what the hooks run.
+      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
       - run: bun install --frozen-lockfile
       - run: make check
       - run: bun run --filter @repo/db db:check
       # packages/db's tests start PostgreSQL in Docker: the runner has it.
       - run: make test
       - run: bun run build
+      # The hook's rules on each commit the PR brings. The shas go through env,
+      # never into the script: no PR field is ever run as code.
+      - name: commitlint
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: >-
+          commitlint --strict -g .config/commitlint.config.mjs --from "$BASE" --to "$HEAD"
