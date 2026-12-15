@@ -26,8 +26,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Installs the pins in .config/mise/conf.d/ - bun, and the node cf runs on -
-      # so CI runs what the hooks run.
+      # The runtimes are the machine's, not mise pins: bun at package.json's
+      # packageManager, node at the major the global mise config holds. node
+      # first: mise's npm tools (commitlint) install with it.
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 26
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      # The tool pins in .config/mise/conf.d/, so CI runs what the hooks run.
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
       - run: bun install --frozen-lockfile
       - run: make check
