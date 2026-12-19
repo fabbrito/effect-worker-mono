@@ -45,7 +45,7 @@ jobs:
         with:
           bun-version-file: package.json
       # The tool pins in .config/mise/conf.d/: CI runs what the hooks run.
-      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - run: bun install --frozen-lockfile
       - run: make check
       - run: bun run --filter @repo/db db:check
