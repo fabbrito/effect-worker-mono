@@ -45,7 +45,7 @@
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@testcontainers/postgresql": "^12.2.2",
+    "@testcontainers/postgresql": "^12.2.3",
     "drizzle-kit": "0.31.11",
     "pg": "8.23.1"
   }
